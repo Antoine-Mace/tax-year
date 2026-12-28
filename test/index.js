@@ -4,6 +4,15 @@ const taxYear = require('../')
 
 const today = new Date()
 const calculator = taxYear()
+const assert = require('assert')
+
+assert.strictEqual(calculator.getTaxYear(new Date(2022, 3, 4)).monthIn, 12)
+assert.strictEqual(calculator.getTaxYear(new Date(2022, 3, 6)).monthIn, 1)
+assert.strictEqual(calculator.getTaxYear(new Date(2022, 4, 5)).monthIn, 1)
+assert.strictEqual(calculator.getTaxYear(new Date(2022, 4, 6)).monthIn, 2)
+const custom = { month: 12, day: 15 }
+assert.strictEqual(calculator.getTaxYear(new Date(2023, 0, 14), custom).monthIn, 1)
+assert.strictEqual(calculator.getTaxYear(new Date(2023, 0, 15), custom).monthIn, 2)
 
 function runCalendarTest() {
   let computeDate = today;

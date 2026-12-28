@@ -33,10 +33,9 @@ function taxYear(fys) {
       : taxYearUse + "-" + current.year.toString()
 
     var monthInYear = 12
-    taxYear.monthIn = current.month >= FYS.month
-      ? current.month - FYS.month
-      : monthInYear - FYS.month + current.month
-    taxYear.monthIn += 1
+    var elapsedMonths = current.month - FYS.month
+    if (current.day < FYS.day) elapsedMonths -= 1
+    taxYear.monthIn = (elapsedMonths + monthInYear) % monthInYear + 1
 
     var fysDate = new Date((operation > 0 ? current.year : taxYearUse), FYS.month - 1, FYS.day)
     var dayDiff =
